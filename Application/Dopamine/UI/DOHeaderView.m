@@ -10,13 +10,13 @@
 
 @interface DOHeaderView ()
 
-@property (nonatomic) UIImageView *logoView;
+@property (nonatomic) UILabel *titleLabel;
 
 @end
 
 @implementation DOHeaderView
 
--(id)initWithImage:(UIImage *)image subtitles:(NSArray<NSAttributedString *> *)subtitles {
+-(id)initWithTitle:(NSString *)title subtitles:(NSArray<NSAttributedString *> *)subtitles {
     if (self = [super init]) {
         UIStackView *stackView = [[UIStackView alloc] init];
         stackView.axis = UILayoutConstraintAxisVertical;
@@ -33,16 +33,12 @@
             [stackView.bottomAnchor constraintEqualToAnchor:self.bottomAnchor],
         ]];
 
-        //1 - Add the logo to our stack
-        self.logoView = [[UIImageView alloc] init];
-        self.logoView.translatesAutoresizingMaskIntoConstraints = NO;
-        self.logoView.image = [image imageWithAlignmentRectInsets:UIEdgeInsetsMake(7, 0, -7, 0)];
-        [stackView addArrangedSubview:self.logoView];
-
-        [NSLayoutConstraint activateConstraints:@[
-            [self.logoView.heightAnchor constraintEqualToConstant:40],
-            [self.logoView.widthAnchor constraintEqualToAnchor:self.logoView.heightAnchor multiplier:image.size.width / image.size.height],
-        ]];
+        self.titleLabel = [[UILabel alloc] init];
+        self.titleLabel.text = title;
+        self.titleLabel.font = [UIFont systemFontOfSize:32 weight:UIFontWeightBold];
+        self.titleLabel.textColor = UIColor.whiteColor;
+        self.titleLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        [stackView addArrangedSubview:self.titleLabel];
 
         //3 - Add our subtitles to our stack
         [subtitles enumerateObjectsUsingBlock:^(NSAttributedString *formatedText, NSUInteger idx, BOOL *stop) {
