@@ -89,6 +89,14 @@
             @"file": @"LICENSE_weightBufs"
         },
         @{
+            @"name": @"Terminus",
+            @"file": @"LICENSE_Terminus"
+        },
+        @{
+            @"name": @"partial",
+            @"file": @"LICENSE_partial"
+        },
+        @{
             @"name": @"libgrabkernel2",
             @"file": @"LICENSE_libgrabkernel2"
         },

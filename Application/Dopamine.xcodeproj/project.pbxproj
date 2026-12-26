@@ -253,6 +253,20 @@
 		8CF3E8662F72D57800931CA8 /* DarkSword.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CF3E85B2F72D50200931CA8 /* DarkSword.m */; };
 		8CF3E8672F72DD9400931CA8 /* DarkSword.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8CF3E8582F72D45800931CA8 /* DarkSword.framework */; };
 		8CF3E8682F72DD9400931CA8 /* DarkSword.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 8CF3E8582F72D45800931CA8 /* DarkSword.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F10000000000000000000014 /* Terminus.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000000000000000000002 /* Terminus.framework */; };
+		F10000000000000000000015 /* Terminus.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F10000000000000000000002 /* Terminus.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		F10000000000000000000016 /* libjailbreak.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 8CDD08422B4F6DD800A32B61 /* libjailbreak.dylib */; platformFilter = ios; };
+		F10000000000000000000017 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2F11A32A301C007500C1C9F0 /* IOKit.framework */; };
+		F10000000000000000000018 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F10000000000000000000028 /* UIKit.framework */; };
+		F10000000000000000000021 /* read_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000029 /* read_template.hwx */; };
+		F10000000000000000000022 /* write_max_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000030 /* write_max_template.hwx */; };
+		F10000000000000000000023 /* write_exact6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000031 /* write_exact6_template.hwx */; };
+		F10000000000000000000024 /* zero_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000032 /* zero_template.hwx */; };
+		F10000000000000000000025 /* read_h12_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000033 /* read_h12_template.hwx */; };
+		F10000000000000000000026 /* zero_h12_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000034 /* zero_h12_template.hwx */; };
+		F10000000000000000000027 /* zero_h18_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000035 /* zero_h18_template.hwx */; };
+		F10000000000000000000038 /* LICENSE_Terminus.md in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000037 /* LICENSE_Terminus.md */; };
+		F10000000000000000000040 /* LICENSE_partial.md in Resources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000039 /* LICENSE_partial.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -326,6 +340,13 @@
 			remoteGlobalIDString = 8CF3E8362F72D45800931CA8;
 			remoteInfo = DarkSword;
 		};
+		F10000000000000000000013 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8C71980D2ABF0E82003C6658 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F10000000000000000000001;
+			remoteInfo = Terminus;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -379,6 +400,7 @@
 				8C5FA8EB2BDD36BF008C246F /* multicast_bytecopy.framework in Embed Frameworks */,
 				3165CFD63020A516002737DA /* Titan.framework in Embed Frameworks */,
 				8C05B0152B631738001A7CF3 /* badRecovery.framework in Embed Frameworks */,
+				F10000000000000000000015 /* Terminus.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -592,6 +614,7 @@
 		8C56D4CC2B7C118B001C03D3 /* LICENSE_kfd.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = LICENSE_kfd.md; sourceTree = "<group>"; };
 		8C58E5582B7EAF8000E3ADAA /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
 		8C5FA8D42BDD36B6008C246F /* weightBufs.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = weightBufs.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F10000000000000000000002 /* Terminus.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Terminus.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C5FA8D62BDD36B6008C246F /* weightBufs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = weightBufs.h; sourceTree = "<group>"; };
 		8C5FA8E42BDD36BF008C246F /* multicast_bytecopy.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = multicast_bytecopy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C5FA8E62BDD36BF008C246F /* multicast_bytecopy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = multicast_bytecopy.h; sourceTree = "<group>"; };
@@ -693,6 +716,16 @@
 		8CDD08422B4F6DD800A32B61 /* libjailbreak.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libjailbreak.dylib; path = ../BaseBin/.build/libjailbreak.dylib; sourceTree = "<group>"; };
 		8CDD08432B4F6DD800A32B61 /* libchoma.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libchoma.dylib; path = ../BaseBin/.build/libchoma.dylib; sourceTree = "<group>"; };
 		8CDD08442B4F6DD800A32B61 /* libxpf.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libxpf.dylib; path = ../BaseBin/.build/libxpf.dylib; sourceTree = "<group>"; };
+		F10000000000000000000028 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		F10000000000000000000029 /* read_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/read_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000030 /* write_max_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/write_max_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000031 /* write_exact6_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/write_exact6_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000032 /* zero_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/zero_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000033 /* read_h12_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/read_h12_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000034 /* zero_h12_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/zero_h12_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000035 /* zero_h18_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = Dopamine/Exploits/Terminus/resources/zero_h18_template.hwx; sourceTree = SOURCE_ROOT; };
+		F10000000000000000000037 /* LICENSE_Terminus.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE_Terminus.md; sourceTree = "<group>"; };
+		F10000000000000000000039 /* LICENSE_partial.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE_partial.md; sourceTree = "<group>"; };
 		8CF3E8582F72D45800931CA8 /* DarkSword.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = DarkSword.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		8CF3E85B2F72D50200931CA8 /* DarkSword.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DarkSword.m; sourceTree = "<group>"; };
 		8CF3E85E2F72D51200931CA8 /* DarkSword.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DarkSword.h; sourceTree = "<group>"; };
@@ -734,10 +767,28 @@
 			);
 			target = 8C3B2DED301BC05200C979A6 /* ClearSword */;
 		};
+		F10000000000000000000004 /* Terminus build file exceptions */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				LICENSE.txt,
+				resources/read_template.hwx,
+				resources/write_max_template.hwx,
+				resources/write_exact6_template.hwx,
+				resources/zero_template.hwx,
+				resources/read_h12_template.hwx,
+				resources/zero_h12_template.hwx,
+				resources/zero_h18_template.hwx,
+				third_party/libgrabkernel2/LICENSE,
+				third_party/partial/LICENSE,
+			);
+			target = F10000000000000000000001 /* Terminus */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8C3B2DEF301BC05200C979A6 /* ClearSword */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (8C3B2DF8301BC05200C979A6 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, 2F11A31F301BFDAF00C1C9F0 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = ClearSword; sourceTree = "<group>"; };
+		F10000000000000000000003 /* Terminus */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (F10000000000000000000004 /* Terminus build file exceptions */, ); explicitFileTypes = {}; explicitFolders = (); path = Terminus; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -826,6 +877,7 @@
 				8C58E5592B7EAF8000E3ADAA /* CoreServices.framework in Frameworks */,
 				8CF3E8672F72DD9400931CA8 /* DarkSword.framework in Frameworks */,
 				8C4ABEB62B52094100B43C9B /* libjailbreak.dylib in Frameworks */,
+				F10000000000000000000014 /* Terminus.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -846,6 +898,16 @@
 				8CF3E8502F72D45800931CA8 /* IOSurface.framework in Frameworks */,
 				8CF3E8512F72D45800931CA8 /* IOKit.framework in Frameworks */,
 				8CF3E8522F72D45800931CA8 /* libjailbreak.dylib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F10000000000000000000016 /* libjailbreak.dylib in Frameworks */,
+				F10000000000000000000017 /* IOKit.framework in Frameworks */,
+				F10000000000000000000018 /* UIKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1092,6 +1154,7 @@
 		8C029F642B4E2E7D0071DE58 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				F10000000000000000000028 /* UIKit.framework */,
 				2F11A32A301C007500C1C9F0 /* IOKit.framework */,
 				3165D0063020A584002737DA /* IOKit.framework */,
 				2F11A328301C006D00C1C9F0 /* IOSurface.framework */,
@@ -1340,6 +1403,7 @@
 				8C3B2DEE301BC05200C979A6 /* ClearSword.framework */,
 				2F11A31D301BFDAE00C1C9F0 /* momentarius.framework */,
 				3165CFCF3020A516002737DA /* Titan.framework */,
+				F10000000000000000000002 /* Terminus.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1366,6 +1430,14 @@
 		8C7198322ABF130A003C6658 /* Exploits */ = {
 			isa = PBXGroup;
 			children = (
+				F10000000000000000000003 /* Terminus */,
+				F10000000000000000000029 /* read_template.hwx */,
+				F10000000000000000000030 /* write_max_template.hwx */,
+				F10000000000000000000031 /* write_exact6_template.hwx */,
+				F10000000000000000000032 /* zero_template.hwx */,
+				F10000000000000000000033 /* read_h12_template.hwx */,
+				F10000000000000000000034 /* zero_h12_template.hwx */,
+				F10000000000000000000035 /* zero_h18_template.hwx */,
 				3165CFDC3020A547002737DA /* Titan */,
 				2F11A320301BFE5200C1C9F0 /* momentarius */,
 				8CF3E8352F72D44700931CA8 /* DarkSword */,
@@ -1419,6 +1491,8 @@
 				8CCD2FC32B77AA9200F9C5DA /* basebin-link.deb */,
 				8C5FF1C9301BA9E800BCA01F /* launchctl_1_1.2.0_iphoneos-arm64.deb */,
 				04DD0B362B7BA6180055DE4F /* LICENSE.md */,
+				F10000000000000000000037 /* LICENSE_Terminus.md */,
+				F10000000000000000000039 /* LICENSE_partial.md */,
 				04DD0B392B7BF3E80055DE4F /* LICENSE_libc.md */,
 				8C56D4B82B7C0DF2001C03D3 /* LICENSE_ChOma.md */,
 				8C56D4BA2B7C0DF2001C03D3 /* LICENSE_dimentio.md */,
@@ -1773,6 +1847,7 @@
 				8C3B2E00301BC18300C979A6 /* PBXTargetDependency */,
 				2F11A331301C00FF00C1C9F0 /* PBXTargetDependency */,
 				3165CFD43020A516002737DA /* PBXTargetDependency */,
+				F10000000000000000000012 /* PBXTargetDependency */,
 			);
 			name = Dopamine;
 			packageProductDependencies = (
@@ -1820,6 +1895,28 @@
 			productReference = 8CF3E8582F72D45800931CA8 /* DarkSword.framework */;
 			productType = "com.apple.product-type.framework";
 		};
+		F10000000000000000000001 /* Terminus */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000000000000000000009 /* Build configuration list for PBXNativeTarget "Terminus" */;
+			buildPhases = (
+				F10000000000000000000036 /* Headers */,
+				F10000000000000000000005 /* Sources */,
+				F10000000000000000000006 /* Frameworks */,
+				F10000000000000000000007 /* Resources */,
+				F10000000000000000000008 /* Fix libjailbreak install name */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F10000000000000000000003 /* Terminus */,
+			);
+			name = Terminus;
+			productName = Terminus;
+			productReference = F10000000000000000000002 /* Terminus.framework */;
+			productType = "com.apple.product-type.framework";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -1831,6 +1928,9 @@
 				TargetAttributes = {
 					3165CFCE3020A516002737DA = {
 						CreatedOnToolsVersion = 26.1;
+					};
+					F10000000000000000000001 = {
+						CreatedOnToolsVersion = 26.2;
 					};
 					8C05B0022B63152B001A7CF3 = {
 						CreatedOnToolsVersion = 15.2;
@@ -1910,6 +2010,7 @@
 				8C3B2DED301BC05200C979A6 /* ClearSword */,
 				2F11A313301BFDAE00C1C9F0 /* momentarius */,
 				3165CFCE3020A516002737DA /* Titan */,
+				F10000000000000000000001 /* Terminus */,
 			);
 		};
 /* End PBXProject section */
@@ -2001,6 +2102,8 @@
 				8CCD8A882B6F16D0004B72B0 /* libroot.deb in Resources */,
 				8C296BAE2BE05914007C2AD1 /* LICENSE_plooshinit.md in Resources */,
 				8C5FA9712BDD81EF008C246F /* LICENSE_weightBufs.md in Resources */,
+				F10000000000000000000038 /* LICENSE_Terminus.md in Resources */,
+				F10000000000000000000040 /* LICENSE_partial.md in Resources */,
 				8CB94F052B59E17A0098BAFD /* basebin.tar in Resources */,
 				04DD0B592B7D19E60055DE4F /* Localizable.strings in Resources */,
 				04C246B32B74B65900E17924 /* PkgManagers.plist in Resources */,
@@ -2015,6 +2118,20 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F10000000000000000000021 /* read_template.hwx in Resources */,
+				F10000000000000000000022 /* write_max_template.hwx in Resources */,
+				F10000000000000000000023 /* write_exact6_template.hwx in Resources */,
+				F10000000000000000000024 /* zero_template.hwx in Resources */,
+				F10000000000000000000025 /* read_h12_template.hwx in Resources */,
+				F10000000000000000000026 /* zero_h12_template.hwx in Resources */,
+				F10000000000000000000027 /* zero_h18_template.hwx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2185,6 +2302,24 @@
 			shellPath = /bin/sh;
 			shellScript = "install_name_tool -change \"@loader_path/libjailbreak.dylib\" \"@executable_path/libjailbreak.dylib\" \"$BUILT_PRODUCTS_DIR/$EXECUTABLE_PATH\"\n";
 		};
+		F10000000000000000000008 /* Fix libjailbreak install name */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "install_name_tool -change \"@loader_path/libjailbreak.dylib\" \"@executable_path/libjailbreak.dylib\" \"$BUILT_PRODUCTS_DIR/$EXECUTABLE_PATH\"\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -2344,6 +2479,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F10000000000000000000036 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10000000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -2396,6 +2545,11 @@
 			isa = PBXTargetDependency;
 			target = 8CF3E8362F72D45800931CA8 /* DarkSword */;
 			targetProxy = 8CF3E8692F72DD9400931CA8 /* PBXContainerItemProxy */;
+		};
+		F10000000000000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F10000000000000000000001 /* Terminus */;
+			targetProxy = F10000000000000000000013 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3296,6 +3450,92 @@
 			};
 			name = Release;
 		};
+		F10000000000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../BaseBin/.include",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/sources/krw",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/sources/kaslr",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/third_party/libgrabkernel2/include",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/third_party/partial/include",
+				);
+				INFOPLIST_FILE = "$(SRCROOT)/Dopamine/Exploits/Terminus/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Terminus;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/../BaseBin/.build",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lcompression",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.opa334.Terminus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F10000000000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = "";
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../BaseBin/.include",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/sources/krw",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/sources/kaslr",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/third_party/libgrabkernel2/include",
+					"$(SRCROOT)/Dopamine/Exploits/Terminus/third_party/partial/include",
+				);
+				INFOPLIST_FILE = "$(SRCROOT)/Dopamine/Exploits/Terminus/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Terminus;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(SRCROOT)/../BaseBin/.build",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lcompression",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.opa334.Terminus;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -3394,6 +3634,15 @@
 			buildConfigurations = (
 				8CF3E8562F72D45800931CA8 /* Debug */,
 				8CF3E8572F72D45800931CA8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000000000000000000009 /* Build configuration list for PBXNativeTarget "Terminus" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F10000000000000000000010 /* Debug */,
+				F10000000000000000000011 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
