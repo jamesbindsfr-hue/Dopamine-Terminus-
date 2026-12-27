@@ -2,20 +2,24 @@
 
 ## Scope and status
 
-This note records a packaging/runtime investigation only. It does not change or document exploit, kernel read/write, SPTM/PPL, Momentarius, or transport behavior.
-
 Target reported by the tester: iPhone 11 Pro (iPhone12,3; A13), iOS 27.2.1 (24B156), launched through LiveContainer.
 
-**Evidence limitation:** the raw `krw-load-journal(1).txt` was not available to the repository review session. The sequence details below are the tester's explicit summary of that journal, not an independently inspected raw artifact. Do not treat this note as a hash-verified forensic archive.
+The repository includes the uploaded `krw-load-journal.txt`. The findings below are based on that file; it was not independently hash-verified at export.
 
-## Reported journal observations
+## Journal observations
 
-- Earlier completed sequences reported Apple Neural Engine error 53: “Program load failed — no memory.”
-- Sequence 472 reportedly completed model creation, compilation, and connection selection, then emitted `CLONE_BEGIN`.
-- No `CLONE_REPLY` or `CLONE_END` was recorded for sequence 472.
-- The app reportedly remained stuck; the device did not reboot and no kernel panic was observed.
+- Sequence 471's clone load returned ANE error 53 (“Program load failed — no memory”).
+- Sequence 472 completed model creation, compilation, and connection selection, then wrote `CLONE_BEGIN` at `1798388914.446309`.
+- The journal ends immediately after that entry: there is no `CLONE_REPLY`, `CLONE_END`, or later sequence-472 event.
+- The report is of an app stall, without a reboot or kernel panic.
 
-These observations establish a missing recorded completion after the logged boundary. They do **not** identify the blocked thread, prove that an ANE request was still in flight, or establish whether the caller, framework, IPC, daemon, or another component stopped progressing.
+This establishes that progress stopped after the clone-load boundary in the captured log. The log alone does not identify the blocked thread or prove whether the framework, IPC, daemon, or caller stopped progressing. The immediately preceding error 53 is relevant context, but does not prove it caused the stall.
+
+## Upstream implementation comparison
+
+- [Momentarius](https://github.com/staturnzz/momentarius) describes itself as an A12/A13 PPL bypass. Dopamine 3.x includes the A13 Momentarius implementation. This is a separate exploit stage from the ANE clone load where sequence 472 stops.
+- The [Dopamine-Terminus 3.x source](https://github.com/Mariaax/Dopamine-Terminus/blob/3.x/Application/Dopamine/Exploits/Terminus/sources/krw/transport.m) uses the same direct ANE `loadModel:sandboxExtension:options:qos:withReply:` selector. Its 60-second semaphore timeout is reached only after the selector invocation returns, so it cannot bound a selector call that itself blocks. Upstream Dopamine 3.x contains Momentarius but not this Terminus transport, and therefore offers no alternate Terminus load path to apply here.
+- The target transport now dispatches that invocation off the caller thread and bounds both the invocation return and reply by the existing timeout. On timeout it logs whether either stage completed, retains the potentially in-use objects, and stops later clone loads rather than retrying or tearing down an outstanding request. This prevents an indefinitely blocked selector from holding the caller indefinitely; it does not guarantee that the ANE daemon recovers or that the jailbreak succeeds.
 
 ## LiveContainer process and entitlement model
 
@@ -34,7 +38,7 @@ The repository's `Application/Dopamine/Dopamine.entitlements` declares capabilit
 
 Because LiveContainer documents that the guest's entitlements are not applied and that the helper runs with the host's entitlements, the actual signed entitlements of the relevant LiveContainer host/helper process may differ from `Dopamine.entitlements`. This is a credible packaging/runtime variable when investigating privileged framework and memory-related behavior.
 
-That mismatch could plausibly affect access to capabilities expected by the app or change the runtime environment. It does **not**, by itself, prove that it caused error 53 or the sequence-472 stall. The successful model creation, compilation, and connection selection reported for sequence 472 also mean that the log summary does not support a simple claim that ANE initialization universally failed.
+That mismatch could plausibly affect access to capabilities expected by the app or change the runtime environment. It does **not**, by itself, prove that it caused error 53 or the sequence-472 stall. Successful model creation, compilation, and connection selection also do not establish that the later clone-load request can complete.
 
 ## Keep the two observations separate
 
@@ -59,9 +63,3 @@ A process sample showing a thread blocked in an ANE framework call, plus corresp
 ## Compatibility statement
 
 The repository README currently advertises a broad firmware range that includes 27.2.1 for A12/A13. That repository text is not direct test evidence. This investigation does not verify or certify iOS 27.2.1 (24B156) compatibility, either when installed normally or when launched through LiveContainer.
-
-## Change decision
-
-No runtime code change is justified by the currently available evidence. In particular, no change to exploit execution, ANE operation behavior, kernel transport, synchronization, or timeout/teardown behavior should be made on the basis of missing log markers alone.
-
-This commit adds only this investigation note. It does not alter the app, signing configuration, entitlements, build, or runtime behavior.
