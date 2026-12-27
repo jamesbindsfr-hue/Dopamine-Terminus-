@@ -91,6 +91,9 @@
         [UIAction actionWithTitle:DOLocalizedString(@"Menu_Settings_Title") image:[UIImage systemImageNamed:@"gearshape" withConfiguration:[DOGlobalAppearance smallIconImageConfiguration]] identifier:@"settings" handler:^(__kindof UIAction * _Nonnull action) {
             [self.navigationController pushViewController:[[DOSettingsController alloc] init] animated:YES];
         }],
+        [UIAction actionWithTitle:@"Export KRW Logs" image:[UIImage systemImageNamed:@"square.and.arrow.up" withConfiguration:[DOGlobalAppearance smallIconImageConfiguration]] identifier:@"export-krw-logs" handler:^(__kindof UIAction * _Nonnull action) {
+            [self exportKRWLogs];
+        }],
         [UIAction actionWithTitle:DOLocalizedString(@"Menu_Restart_SpringBoard_Title") image:[UIImage systemImageNamed:@"arrow.clockwise" withConfiguration:[DOGlobalAppearance smallIconImageConfiguration]] identifier:@"respring" handler:^(__kindof UIAction * _Nonnull action) {
             [self fadeToBlack:^{
                 [[DOEnvironmentManager sharedManager] respring];
@@ -171,6 +174,69 @@
             });
         }
     });
+}
+
+- (void)exportKRWLogs
+{
+    NSURL *documentsURL = [[[NSFileManager defaultManager]
+        URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask]
+        firstObject];
+    if (!documentsURL) {
+        UIAlertController *alert = [UIAlertController
+            alertControllerWithTitle:@"Unable to Export Logs"
+            message:@"The Dopamine Documents directory could not be located."
+            preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"OK"
+            style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alert animated:YES completion:nil];
+        return;
+    }
+
+    NSArray<NSString *> *logNames = @[
+        @"krw-load-journal.txt",
+        @"krw-probe.txt"
+    ];
+    NSMutableArray<NSURL *> *items = [NSMutableArray array];
+    NSFileManager *fileManager = [NSFileManager defaultManager];
+    for (NSString *name in logNames) {
+        NSURL *fileURL = [documentsURL URLByAppendingPathComponent:name];
+        BOOL isDirectory = NO;
+        if ([fileManager fileExistsAtPath:fileURL.path isDirectory:&isDirectory] &&
+            !isDirectory && [fileManager isReadableFileAtPath:fileURL.path]) {
+            [items addObject:fileURL];
+        }
+    }
+
+    if (items.count == 0) {
+        UIAlertController *alert = [UIAlertController
+            alertControllerWithTitle:@"No KRW Logs Found"
+            message:@"Neither krw-load-journal.txt nor krw-probe.txt exists in Dopamine's Documents directory yet. Run the relevant diagnostic once, then try exporting again."
+            preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:@"OK"
+            style:UIAlertActionStyleDefault handler:nil]];
+        [self presentViewController:alert animated:YES completion:nil];
+        return;
+    }
+
+    UIActivityViewController *activity = [[UIActivityViewController alloc]
+        initWithActivityItems:items applicationActivities:nil];
+    activity.completionWithItemsHandler =
+        ^(UIActivityType activityType, BOOL completed,
+          NSArray *returnedItems, NSError *activityError) {
+            if (activityError) {
+                NSLog(@"[Dopamine] KRW log export failed: %@", activityError);
+            }
+        };
+
+    UIPopoverPresentationController *popover =
+        activity.popoverPresentationController;
+    if (popover) {
+        popover.sourceView = self.view;
+        popover.sourceRect = CGRectMake(CGRectGetMidX(self.view.bounds),
+            CGRectGetMidY(self.view.bounds), 1, 1);
+        popover.permittedArrowDirections = 0;
+    }
+    [self presentViewController:activity animated:YES completion:nil];
 }
 
 - (NSString *)jailbreakButtonTitle
