@@ -6,7 +6,7 @@ THEOS_PACKAGE_SCHEME = rootless
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = rootlesshooks
-rootlesshooks_ARCHS = arm64 arm64e
+rootlesshooks_IPHONE_ARCHS = arm64 arm64e
 
 rootlesshooks_FILES = $(wildcard *.x)
 rootlesshooks_CFLAGS = -fobjc-arc -I../.include
