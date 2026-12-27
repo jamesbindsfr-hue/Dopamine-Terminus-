@@ -1,8 +1,0 @@
-name: Build Dopamine IPA
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build:
-    uses: ./.github/workflows/main.yml
