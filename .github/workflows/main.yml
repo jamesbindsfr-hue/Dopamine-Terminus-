@@ -12,6 +12,7 @@ on:
     paths-ignore:
       - ".gitignore"
   workflow_dispatch:
+  workflow_call:
   schedule:
     - cron: '0 0 1 1 *'
     - cron: '0 0 1 4 *'
